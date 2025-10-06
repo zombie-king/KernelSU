@@ -7,7 +7,7 @@
 
 #include "ksu.h"
 
-#define LOG_TAG "KernelSU"
+#define LOG_TAG "KermitSU"
 #ifdef NDEBUG
 #define LOGD(...) (void)0
 #else

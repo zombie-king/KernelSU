@@ -25,7 +25,7 @@ jobs:
         if: inputs.spoofed == true
         id: spoofed_state
         run: |
-          echo "- Randomizing me.weishu.kernelsu ..."
+          echo "- Randomizing xyz.kermit.su ..."
           chmod +x randomizer
           ./randomizer
           echo "- Done"

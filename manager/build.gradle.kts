@@ -28,9 +28,9 @@ cmaker {
 }
 
 val androidMinSdkVersion = 26
-val androidTargetSdkVersion = 35
-val androidCompileSdkVersion = 35
-val androidCompileNdkVersion = "28.0.13004108"
+val androidTargetSdkVersion = 37
+val androidCompileSdkVersion = 37
+val androidCompileNdkVersion = "29.0.22249986"
 val androidSourceCompatibility = JavaVersion.VERSION_21
 val androidTargetCompatibility = JavaVersion.VERSION_21
 val managerVersionCode by extra(getVersionCode())
@@ -38,7 +38,7 @@ val managerVersionName by extra(getVersionName())
 
 fun getGitCommitCount(): Int {
     val out = ByteArrayOutputStream()
-    exec {
+    providers.exec {
         commandLine("git", "rev-list", "--count", "HEAD")
         standardOutput = out
     }
@@ -47,7 +47,7 @@ fun getGitCommitCount(): Int {
 
 fun getGitDescribe(): String {
     val out = ByteArrayOutputStream()
-    exec {
+    providers.exec {
         commandLine("git", "describe", "--tags", "--always")
         standardOutput = out
     }
