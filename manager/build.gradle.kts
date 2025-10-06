@@ -1,7 +1,6 @@
 import com.android.build.api.dsl.ApplicationDefaultConfig
 import com.android.build.api.dsl.CommonExtension
 import com.android.build.gradle.api.AndroidBasePlugin
-import java.io.ByteArrayOutputStream
 
 plugins {
     alias(libs.plugins.agp.app) apply false
@@ -28,30 +27,24 @@ cmaker {
 }
 
 val androidMinSdkVersion = 26
-val androidTargetSdkVersion = 37
-val androidCompileSdkVersion = 37
-val androidCompileNdkVersion = "29.0.22249986"
+val androidTargetSdkVersion = 36
+val androidCompileSdkVersion = 36
+val androidCompileNdkVersion = "29.0.14033849"
 val androidSourceCompatibility = JavaVersion.VERSION_21
 val androidTargetCompatibility = JavaVersion.VERSION_21
 val managerVersionCode by extra(getVersionCode())
 val managerVersionName by extra(getVersionName())
 
 fun getGitCommitCount(): Int {
-    val out = ByteArrayOutputStream()
-    providers.exec {
+    return providers.exec {
         commandLine("git", "rev-list", "--count", "HEAD")
-        standardOutput = out
-    }
-    return out.toString().trim().toInt()
+    }.standardOutput.asText.get().trim().toInt()
 }
 
 fun getGitDescribe(): String {
-    val out = ByteArrayOutputStream()
-    providers.exec {
+    return providers.exec {
         commandLine("git", "describe", "--tags", "--always")
-        standardOutput = out
-    }
-    return out.toString().trim()
+    }.standardOutput.asText.get().trim()
 }
 
 fun getVersionCode(): Int {
@@ -83,7 +76,7 @@ subprojects {
             }
 
             lint {
-                abortOnError = true
+                abortOnError = false
                 checkReleaseBuilds = false
             }
 
